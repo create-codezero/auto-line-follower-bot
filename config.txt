@@ -1,0 +1,60 @@
+Motor details and configuration : 
+AIN1->HIGH AND AIN2->LOW : FORWARD
+BIN1->HIGH AND BIN2->LOW : FORWARD
+
+A FOR RIGHT
+B FOR LEFT
+
+const int AIN1 = 7;
+const int AIN2 = 6;
+const int PWMA = 10;
+
+const int BIN1 = 4;
+const int BIN2 = 3;
+const int PWMB = 9;
+
+Motor Control Logic Implementation:
+- Right sensors: s0, s1
+- Middle sensors: s2, s3, s4, s5
+- Left sensors: s6, s7
+
+MOTOR CONTROLLER  : TB6612FNG
+CHIP : AUDRIUNO NANO
+Hardware: 8 IR Sensors (A0–A7)
+2 MOTORS BACK SIDE
+
+
+FIXED WHITE LINE BINARY IS 1 AND USE BELOW CODE REFERENCE.
+
+const int numSensors = 8;
+const int THRESHOLD = 650;
+
+int sensorRaw[8];
+int sensorBinary[8];   // 1 = WHITE, 0 = BLACK
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  readSensors();
+  printSensorStatus();
+  delay(400);
+}
+
+// ================= READ SENSORS =================
+void readSensors() {
+  for (int i = 0; i < numSensors; i++) {
+    sensorRaw[i] = analogRead(A0 + i);
+    Serial.print(sensorRaw[i]);
+    Serial.print(", ");
+    // FIXED rule
+    if (sensorRaw[i] > THRESHOLD)
+      sensorBinary[i] = 1;   // WHITE
+    else
+      sensorBinary[i] = 0;   // BLACK
+  }
+  Serial.println();
+}
+
+Now, implement the best logic so that it start following the white line on black surface automatically with best turn logics and maze logic.
